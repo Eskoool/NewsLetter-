@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Bits de conocimiento - Newsletter personal con artículos, videos y contenido de calidad">
+  <title>Bits de conocimiento - Newsletter Personal</title>
+  <link rel="stylesheet" href="/assets/css/styles.css">
+  <link rel="icon" type="image/svg+xml" href="/assets/logo/logo.svg">
+</head>
+<body>
+  <!-- Header / Navegación -->
+  <header class="header">
+    <nav class="nav">
+      <a href="/" class="logo">
+        <img src="/assets/logo/logo.svg" alt="Bits de conocimiento">
+        <span>Bits de conocimiento</span>
+      </a>
+
+      <button class="mobile-menu-toggle" id="mobileMenuToggle">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="/">Inicio</a></li>
+        <li><a href="#publicaciones">Publicaciones</a></li>
+        <li><a href="#suscripcion">Suscribirse</a></li>
+      </ul>
+
+      <div class="nav-cta" id="navCta">
+        <button class="btn btn-outline" id="loginBtn">Iniciar Sesión</button>
+        <button class="btn btn-primary" id="registerBtn">Registrarse</button>
+      </div>
+
+      <div class="nav-cta hidden" id="userMenu">
+        <span id="userName"></span>
+        <button class="btn btn-primary" id="adminPanelBtn" style="display: none;">Panel Admin</button>
+        <button class="btn btn-outline" id="logoutBtn">Cerrar Sesión</button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Bits de conocimiento</h1>
+      <p>Tu dosis diaria de conocimiento en pequeñas píldoras. Artículos, videos y recursos cuidadosamente seleccionados.</p>
+      <button class="btn btn-primary" onclick="document.getElementById('suscripcion').scrollIntoView({behavior: 'smooth'})">
+        Suscríbete Gratis
+      </button>
+    </div>
+  </section>
+
+  <!-- Sección de Suscripción -->
+  <section class="subscription-section" id="suscripcion">
+    <div class="subscription-box">
+      <h2>📬 Únete a la comunidad</h2>
+      <p>Recibe contenido exclusivo directamente en tu correo. Sin spam, solo valor.</p>
+
+      <div id="subscriptionAlert" class="alert"></div>
+
+      <form id="subscriptionForm" class="subscription-form">
+        <div class="form-group">
+          <label for="subName">Nombre</label>
+          <input
+            type="text"
+            id="subName"
+            class="form-input"
+            placeholder="Tu nombre"
+            required
+          >
+        </div>
+        <div class="form-group">
+          <label for="subEmail">Email</label>
+          <input
+            type="email"
+            id="subEmail"
+            class="form-input"
+            placeholder="tu@email.com"
+            required
+          >
+        </div>
+      </form>
+      <button type="submit" form="subscriptionForm" class="btn btn-primary">
+        Suscribirme
+      </button>
+
+      <p style="margin-top: 15px; font-size: 0.9rem; color: #718096;">
+        Al suscribirte, aceptas recibir nuestros correos. Puedes cancelar en cualquier momento.
+      </p>
+    </div>
+  </section>
+
+  <!-- Publicaciones -->
+  <section class="container" id="publicaciones">
+    <h2 class="text-center" style="font-size: 2.5rem; margin-bottom: 40px;">
+      Últimas Publicaciones
+    </h2>
+
+    <div id="postsContainer" class="posts-grid">
+      <!-- Las publicaciones se cargarán dinámicamente -->
+    </div>
+
+    <div id="postsLoading" class="text-center" style="margin-top: 40px;">
+      <div class="loading" style="border-color: var(--primary-color); border-top-color: transparent;"></div>
+    </div>
+
+    <div id="postsEmpty" class="text-center hidden" style="margin-top: 40px; color: var(--text-secondary);">
+      <p>No hay publicaciones disponibles todavía.</p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div>
+        <h3>Bits de conocimiento</h3>
+        <p>Tu newsletter personal de conocimiento.</p>
+        <div class="social-links">
+          <a href="#" class="social-link" aria-label="Twitter">
+            <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"/>
+            </svg>
+          </a>
+          <a href="#" class="social-link" aria-label="LinkedIn">
+            <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/>
+              <circle cx="4" cy="4" r="2"/>
+            </svg>
+          </a>
+          <a href="#" class="social-link" aria-label="GitHub">
+            <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <h3>Enlaces</h3>
+        <ul class="footer-links">
+          <li><a href="/">Inicio</a></li>
+          <li><a href="#publicaciones">Publicaciones</a></li>
+          <li><a href="#suscripcion">Suscribirse</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Legal</h3>
+        <ul class="footer-links">
+          <li><a href="#">Política de Privacidad</a></li>
+          <li><a href="#">Términos de Uso</a></li>
+          <li><a href="#">Cancelar Suscripción</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2025 Bits de conocimiento. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- Modal de Login -->
+  <div id="loginModal" class="modal">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal('loginModal')">&times;</button>
+      <h2 style="margin-bottom: 20px;">Iniciar Sesión</h2>
+
+      <div id="loginAlert" class="alert"></div>
+
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="loginEmail">Email</label>
+          <input type="email" id="loginEmail" class="form-input" required>
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">Contraseña</label>
+          <input type="password" id="loginPassword" class="form-input" required>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 20px;">
+          Entrar
+        </button>
+      </form>
+
+      <p style="margin-top: 20px; text-align: center; color: var(--text-secondary);">
+        ¿No tienes cuenta? <a href="#" id="switchToRegister" style="color: var(--primary-color); font-weight: 600;">Regístrate</a>
+      </p>
+    </div>
+  </div>
+
+  <!-- Modal de Registro -->
+  <div id="registerModal" class="modal">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal('registerModal')">&times;</button>
+      <h2 style="margin-bottom: 20px;">Crear Cuenta</h2>
+
+      <div id="registerAlert" class="alert"></div>
+
+      <form id="registerForm">
+        <div class="form-group">
+          <label for="regName">Nombre</label>
+          <input type="text" id="regName" class="form-input" required>
+        </div>
+        <div class="form-group">
+          <label for="regEmail">Email</label>
+          <input type="email" id="regEmail" class="form-input" required>
+        </div>
+        <div class="form-group">
+          <label for="regPassword">Contraseña</label>
+          <input type="password" id="regPassword" class="form-input" minlength="6" required>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 20px;">
+          Registrarse
+        </button>
+      </form>
+
+      <p style="margin-top: 20px; text-align: center; color: var(--text-secondary);">
+        ¿Ya tienes cuenta? <a href="#" id="switchToLogin" style="color: var(--primary-color); font-weight: 600;">Inicia sesión</a>
+      </p>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="/assets/js/api.js"></script>
+  <script src="/assets/js/auth.js"></script>
+  <script src="/assets/js/subscription.js"></script>
+  <script src="/assets/js/posts.js"></script>
+  <script src="/assets/js/main.js"></script>
+</body>
+</html>

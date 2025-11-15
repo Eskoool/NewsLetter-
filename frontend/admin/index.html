@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel de Administrador - Bits de conocimiento</title>
+  <link rel="stylesheet" href="/assets/css/styles.css">
+  <link rel="icon" type="image/svg+xml" href="/assets/logo/logo.svg">
+  <style>
+    .admin-container {
+      max-width: 1400px;
+    }
+
+    .admin-tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 30px;
+      border-bottom: 2px solid var(--border-color);
+    }
+
+    .admin-tab {
+      padding: 15px 30px;
+      background: none;
+      border: none;
+      color: var(--text-secondary);
+      font-weight: 600;
+      cursor: pointer;
+      position: relative;
+      transition: var(--transition);
+    }
+
+    .admin-tab.active {
+      color: var(--primary-color);
+    }
+
+    .admin-tab.active::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--primary-color);
+    }
+
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+
+    .stat-card {
+      background: white;
+      padding: 25px;
+      border-radius: var(--border-radius);
+      box-shadow: var(--shadow-md);
+    }
+
+    .stat-card h3 {
+      color: var(--text-light);
+      font-size: 0.9rem;
+      margin-bottom: 10px;
+    }
+
+    .stat-card .value {
+      font-size: 2.5rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .action-buttons {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 0.85rem;
+    }
+
+    .btn-danger {
+      background: #f56565;
+      color: white;
+    }
+
+    .btn-danger:hover {
+      background: #e53e3e;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .form-group-full {
+      grid-column: 1 / -1;
+    }
+
+    .editor-container {
+      border: 2px solid var(--border-color);
+      border-radius: var(--border-radius);
+      min-height: 400px;
+    }
+
+    .editor-toolbar {
+      background: var(--bg-secondary);
+      padding: 10px;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .toolbar-btn {
+      padding: 8px 12px;
+      background: white;
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .toolbar-btn:hover {
+      background: var(--primary-color);
+      color: white;
+      border-color: var(--primary-color);
+    }
+
+    .editor-area {
+      padding: 20px;
+      min-height: 350px;
+      outline: none;
+    }
+
+    .media-preview {
+      margin-top: 15px;
+      padding: 15px;
+      background: var(--bg-secondary);
+      border-radius: var(--border-radius);
+    }
+
+    .media-preview img,
+    .media-preview video {
+      max-width: 100%;
+      max-height: 300px;
+      border-radius: var(--border-radius);
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <nav class="nav">
+      <a href="/" class="logo">
+        <img src="/assets/logo/logo.svg" alt="Bits de conocimiento">
+        <span>Bits de conocimiento</span>
+      </a>
+      <div class="nav-cta">
+        <a href="/" class="btn btn-outline">← Volver al sitio</a>
+        <button class="btn btn-primary" id="logoutBtn">Cerrar Sesión</button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Contenido Admin -->
+  <div class="container admin-container">
+    <div class="admin-panel">
+      <div class="admin-header">
+        <h1>Panel de Administrador</h1>
+      </div>
+
+      <!-- Estadísticas -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <h3>Total Publicaciones</h3>
+          <div class="value" id="totalPosts">0</div>
+        </div>
+        <div class="stat-card">
+          <h3>Suscriptores</h3>
+          <div class="value" id="totalSubscribers">0</div>
+        </div>
+        <div class="stat-card">
+          <h3>Comentarios</h3>
+          <div class="value" id="totalComments">0</div>
+        </div>
+        <div class="stat-card">
+          <h3>Vistas Totales</h3>
+          <div class="value" id="totalViews">0</div>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="admin-tabs">
+        <button class="admin-tab active" onclick="switchTab('posts')">Publicaciones</button>
+        <button class="admin-tab" onclick="switchTab('subscribers')">Suscriptores</button>
+        <button class="admin-tab" onclick="switchTab('new-post')">Nueva Publicación</button>
+      </div>
+
+      <!-- Tab: Publicaciones -->
+      <div id="posts-tab" class="tab-content active">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+          <h2>Todas las Publicaciones</h2>
+          <button class="btn btn-primary" onclick="switchTab('new-post')">+ Nueva Publicación</button>
+        </div>
+
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Título</th>
+              <th>Autor</th>
+              <th>Estado</th>
+              <th>Vistas</th>
+              <th>Fecha</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="postsTableBody">
+            <tr>
+              <td colspan="6" style="text-align: center; padding: 40px;">
+                <div class="loading" style="margin: 0 auto;"></div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Tab: Suscriptores -->
+      <div id="subscribers-tab" class="tab-content">
+        <h2 style="margin-bottom: 20px;">Suscriptores</h2>
+
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Email</th>
+              <th>Nombre</th>
+              <th>Estado</th>
+              <th>Confirmado</th>
+              <th>Fecha</th>
+            </tr>
+          </thead>
+          <tbody id="subscribersTableBody">
+            <tr>
+              <td colspan="5" style="text-align: center; padding: 40px;">
+                <div class="loading" style="margin: 0 auto;"></div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Tab: Nueva Publicación -->
+      <div id="new-post-tab" class="tab-content">
+        <h2 style="margin-bottom: 20px;" id="editorTitle">Nueva Publicación</h2>
+
+        <div id="editorAlert" class="alert"></div>
+
+        <form id="postForm">
+          <input type="hidden" id="postId">
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="postTitle">Título *</label>
+              <input type="text" id="postTitle" class="form-input" required>
+            </div>
+
+            <div class="form-group">
+              <label for="postType">Tipo de Contenido</label>
+              <select id="postType" class="form-input">
+                <option value="text">Solo Texto</option>
+                <option value="image">Imagen</option>
+                <option value="video">Video</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group form-group-full">
+            <label for="postResumen">Resumen</label>
+            <input type="text" id="postResumen" class="form-input" placeholder="Breve descripción de la publicación">
+          </div>
+
+          <div class="form-group form-group-full">
+            <label>Contenido *</label>
+            <div class="editor-container">
+              <div class="editor-toolbar">
+                <button type="button" class="toolbar-btn" onclick="formatText('bold')" title="Negrita">
+                  <strong>B</strong>
+                </button>
+                <button type="button" class="toolbar-btn" onclick="formatText('italic')" title="Cursiva">
+                  <em>I</em>
+                </button>
+                <button type="button" class="toolbar-btn" onclick="formatText('underline')" title="Subrayado">
+                  <u>U</u>
+                </button>
+                <button type="button" class="toolbar-btn" onclick="insertHeading()" title="Encabezado">
+                  H
+                </button>
+                <button type="button" class="toolbar-btn" onclick="insertList()" title="Lista">
+                  ≡
+                </button>
+                <button type="button" class="toolbar-btn" onclick="insertLink()" title="Enlace">
+                  🔗
+                </button>
+              </div>
+              <div
+                id="postContent"
+                class="editor-area"
+                contenteditable="true"
+                data-placeholder="Escribe el contenido de tu publicación aquí..."
+              ></div>
+            </div>
+          </div>
+
+          <div class="form-row" id="mediaSection" style="display: none;">
+            <div class="form-group form-group-full">
+              <label for="mediaUrl">URL del Medio (Imagen/Video)</label>
+              <input type="url" id="mediaUrl" class="form-input" placeholder="https://...">
+              <div id="mediaPreview" class="media-preview" style="display: none;"></div>
+            </div>
+          </div>
+
+          <div class="form-group form-group-full">
+            <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+              <input type="checkbox" id="postPublished" style="width: auto;">
+              <span>Publicar inmediatamente</span>
+            </label>
+          </div>
+
+          <div style="display: flex; gap: 15px; margin-top: 30px;">
+            <button type="submit" class="btn btn-primary">
+              Guardar Publicación
+            </button>
+            <button type="button" class="btn btn-outline" onclick="resetForm()">
+              Cancelar
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="/assets/js/api.js"></script>
+  <script src="/assets/js/main.js"></script>
+  <script src="/assets/js/admin.js"></script>
+</body>
+</html>
